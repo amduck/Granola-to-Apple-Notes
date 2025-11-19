@@ -8,7 +8,6 @@ This tool fetches your notes from Granola and creates/updates them in Apple Note
 
 - **🔄 One-way Sync**: Fetches notes from Granola and pushes them to Apple Notes.
 - **📝 Rich Text**: Converts Granola notes to HTML for Apple Notes (Headings, Lists, Bold/Italic, Links).
-- **🏷️ Tags**: Automatically adds `#person/name` and `#folder/name` tags to the bottom of the note.
 - **🔗 Links**: Adds a link back to the original Granola note.
 - **♻️ Duplicate Prevention**: Uses an internal ID check to update existing notes instead of creating duplicates.
 - **🧪 Test Mode**: Safely test your setup by syncing only a few notes at a time.
