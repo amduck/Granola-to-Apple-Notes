@@ -1,0 +1,19 @@
+{
+  "name": "granola-to-apple-notes",
+  "version": "1.0.0",
+  "description": "Sync Granola AI notes to Apple Notes",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "granola",
+    "apple-notes",
+    "sync"
+  ],
+  "author": "",
+  "license": "ISC"
+}
