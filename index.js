@@ -67,15 +67,19 @@ class GranolaAppleNotesSync {
             }
 
             let syncedCount = 0;
-            for (const doc of docsToProcess) {
+            const totalDocs = docsToProcess.length;
+            
+            for (let i = 0; i < totalDocs; i++) {
+                const doc = docsToProcess[i];
+                const progress = `[${i + 1}/${totalDocs}]`;
+                
                 try {
-                    const success = await this.processDocument(doc, token);
+                    // Pass progress string to processDocument to log with context
+                    const success = await this.processDocument(doc, token, progress);
                     if (success) syncedCount++;
                 } catch (error) {
-                    console.error(`Error processing document "${doc.title}" (ID: ${doc.id}):`);
+                    console.error(`${progress} Error processing document "${doc.title}" (ID: ${doc.id}):`);
                     console.error(`  Reason: ${error.message}`);
-                    // If it's an AppleScript error, it might have already been logged by runAppleScript,
-                    // but we ensure we catch it here to continue processing others.
                 }
             }
 
@@ -190,7 +194,7 @@ class GranolaAppleNotesSync {
         }
     }
 
-    async processDocument(doc, token) {
+    async processDocument(doc, token, progress = '') {
         const title = doc.title || 'Untitled Granola Note';
         const docId = doc.id;
         
@@ -219,7 +223,7 @@ class GranolaAppleNotesSync {
         htmlContent += `<div style="color: #999; font-size: 10px; margin-top: 20px;">Granola ID: ${docId}</div>`;
 
         // Sync to Apple Notes
-        await this.syncToAppleNotes(docId, title, htmlContent);
+        await this.syncToAppleNotes(docId, title, htmlContent, progress);
         return true;
     }
 
@@ -345,7 +349,7 @@ class GranolaAppleNotesSync {
         await this.runAppleScript(script);
     }
 
-    async syncToAppleNotes(docId, title, htmlBody) {
+    async syncToAppleNotes(docId, title, htmlBody, progress = '') {
         // 1. Check if note exists
         const findScript = `
             tell application "Notes"
@@ -371,7 +375,7 @@ class GranolaAppleNotesSync {
 
         if (noteId && noteId !== "MISSING") {
             // Update
-            console.log(`Updating existing note: ${title}`);
+            console.log(`${progress} Updating existing note: ${title}`);
             
             // For updates, we MUST update the name (title) explicitly because Apple Notes doesn't automatically
             // update the title when the body changes, and we want to ensure the title is correct.
@@ -401,7 +405,7 @@ class GranolaAppleNotesSync {
             await this.runAppleScript(updateScript);
         } else {
             // Create
-            console.log(`Creating new note: ${title}`);
+            console.log(`${progress} Creating new note: ${title}`);
             // When creating a new note with "make new note with properties {name:..., body:...}"
             // Apple Notes automatically puts the name as the first line of the body if it's not there.
             // If we ALSO put it there, we get it twice.

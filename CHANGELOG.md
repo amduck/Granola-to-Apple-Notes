@@ -25,7 +25,7 @@ All notable changes to this project will be documented in this file.
 - All changes maintain 100% backward compatibility with existing settings and workflows
 
 ### Fixes Issue
-- Resolves [#6](https://github.com/dannymcc/Granola-to-Obsidian/issues/6): Request for Periodic Notes plugin support
+- Resolves [#6](https://github.com/amduck/Granola-to-Apple-Notes/issues/6): Request for Periodic Notes plugin support
 
 ## [1.5.2]
 ### Fixed
